@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>SHUHAUS – Premium Shoes Care</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root {
+    --glass: rgba(255,255,255,0.9);
+    --gold: #020453;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-image: url("images/bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* OVERLAY */
+.overlay {
+    min-height: 100vh;
+    background: rgba(0,0,0,0.55);
+    display: flex;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 240px;
+    background: rgba(4, 4, 65, 0.847);
+    backdrop-filter: blur(10px);
+    padding: 30px 20px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.sidebar img {
+    width: 130px;
+    margin-bottom: 15px;
+}
+
+.sidebar h1 {
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+.sidebar p {
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+/* MAIN */
+.main {
+    flex: 1;
+    padding: 40px 30px;
+}
+
+/* PRODUCTS */
+.products {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+/* CARD */
+.card {
+    background: var(--glass);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 22px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    background: #000;
+    color: #fff;
+}
+
+.card h3 {
+    margin: 12px 0 6px;
+}
+
+.card p {
+    font-size: 14px;
+    color: #08053a;
+}
+
+.price {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--gold);
+    margin: 15px 0;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: #000;
+    color: #fff;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #182997;
+}
+
+/* CART + FORM */
+.cart {
+    max-width: 1200px;
+    margin: 50px auto 0;
+    background: var(--glass);
+    border-radius: 20px;
+    padding: 25px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.total {
+    margin-top: 15px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.form-group {
+    margin-top: 15px;
+}
+
+.form-group label {
+    font-size: 14px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+/* BACKGROUND CHANGER */
+.bg-control {
+    max-width: 1200px;
+    margin: 30px auto 0;
+    background: var(--glass);
+    padding: 20px;
+    border-radius: 20px;
+}
+
+.bg-control input {
+    width: 100%;
+    padding: 10px;
+}
+
+/* RESPONSIVE */
+/* ============================= */
+/* DESKTOP MODE */
+/* ============================= */
+@media (min-width: 769px) {
+
+    .mobile-appbar {
+        display: none;
+    }
+
+    .overlay {
+        flex-direction: row;
+    }
+
+    .sidebar {
+        display: flex;
+    }
+
+    .main {
+        padding: 40px 30px;
+    }
+
+    .products {
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+}
+
+/* ============================= */
+/* MOBILE MODE (APP STYLE) */
+/* ============================= */
+@media (max-width: 768px) {
+
+    body {
+        background-attachment: scroll;
+    }
+
+    /* SIDEBAR MATI TOTAL */
+    .sidebar {
+        display: none;
+    }
+
+    /* APP BAR AKTIF */
+    .mobile-appbar {
+        position: sticky;
+        top: 0;
+        z-index: 200;
+        background: rgba(4,4,65,0.95);
+        backdrop-filter: blur(10px);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        color: #fff;
+    }
+
+    .mobile-appbar img {
+        width: 42px;
+        border-radius: 8px;
+    }
+
+    .mobile-appbar strong {
+        font-size: 16px;
+        display: block;
+    }
+
+    .mobile-appbar span {
+        font-size: 11px;
+        opacity: 0.8;
+    }
+
+    /* OVERLAY */
+    .overlay {
+        flex-direction: column;
+    }
+
+    /* MAIN */
+    .main {
+        padding: 16px;
+    }
+
+    /* PRODUK 1 KOLOM */
+    .products {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .card img {
+        height: 170px;
+    }
+
+    .card-content {
+        padding: 16px;
+    }
+
+    /* CART */
+    .cart {
+        margin-top: 30px;
+        padding: 20px;
+    }
+
+    button {
+        padding: 14px;
+        font-size: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="mobile-appbar">
+    <img src="images/logo.JPG" alt="SHUHAUS">
+    <div>
+        <strong>SHUHAUS</strong>
+        <span>Premium Shoe Care</span>
+    </div>
+</header>
+
+<div class="overlay">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+    <img src="images/logo.JPG" alt="SHUHAUS Logo">
+    <h1>SHUHAUS</h1>
+    <p>Premium Shoe Care</p>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+<section class="products">
+
+    <div class="card">
+        <img src="images/deepcleaning.jpg">
+        <div class="card-content">
+            <span class="badge">Basic</span>
+            <h3>Basic Clean</h3>
+            <p>Pembersihan ringan sepatu harian.</p>
+            <div class="price">Rp 25.000</div>
+            <button onclick="addToCart('Basic Clean',25000)">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="images/cobalagi.jpg">
+        <div class="card-content">
+            <span class="badge">Best Seller</span>
+            <h3>Deep Clean</h3>
+            <p>Pembersihan menyeluruh luar & dalam.</p>
+            <div class="price">Rp 40.000</div>
+            <button onclick="addToCart('Deep Clean',40000)">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="images/asekasek.jpg">
+        <div class="card-content">
+            <span class="badge">Premium</span>
+            <h3>Premium Care</h3>
+            <p>Deep clean + deodorize + treatment.</p>
+            <div class="price">Rp 60.000</div>
+            <button onclick="addToCart('Premium Care',60000)">Add to Cart</button>
+        </div>
+    </div>
+
+</section>
+
+<section class="cart">
+    <h2>Order & Customer Detail</h2>
+
+    <div id="cartItems"></div>
+    <div class="total">Total: Rp <span id="total">0</span></div>
+
+    <div class="form-group">
+        <label>Nama Lengkap</label>
+        <input type="text" id="customerName" placeholder="Nama lengkap">
+    </div>
+
+    <div class="form-group">
+        <label>Alamat Lengkap</label>
+        <textarea id="customerAddress" rows="3" placeholder="Alamat lengkap (jalan, kecamatan, kota)"></textarea>
+    </div>
+
+    <br>
+    <button onclick="checkoutWA()">Checkout via WhatsApp</button>
+</section>
+
+
+</main>
+</div>
+
+<script>
+let cart = [];
+let total = 0;
+
+function addToCart(name, price) {
+    cart.push({name, price});
+    total += price;
+    renderCart();
+}
+
+function renderCart() {
+    const cartItems = document.getElementById("cartItems");
+    cartItems.innerHTML = "";
+    cart.forEach((item, i) => {
+        cartItems.innerHTML += `
+            <div class="cart-item">
+                <span>${i + 1}. ${item.name}</span>
+                <span>Rp ${item.price.toLocaleString()}</span>
+            </div>
+        `;
+    });
+    document.getElementById("total").innerText = total.toLocaleString();
+}
+
+function checkoutWA() {
+    const name = document.getElementById("customerName").value;
+    const address = document.getElementById("customerAddress").value;
+
+    if (!name || !address || cart.length === 0) {
+        alert("Lengkapi data & pilih layanan");
+        return;
+    }
+
+    const phone = "6281228356344"; // GANTI NOMOR WA
+
+    let msg = "Halo SHUHAUS,%0A";
+    msg += "Saya ingin melakukan order:%0A%0A";
+    msg += `Nama: ${name}%0A`;
+    msg += `Alamat: ${address}%0A%0A`;
+
+    cart.forEach((item, i) => {
+        msg += `${i + 1}. ${item.name} - Rp ${item.price.toLocaleString()}%0A`;
+    });
+
+    msg += `%0ATotal: Rp ${total.toLocaleString()}%0A`;
+    msg += "%0ATerima kasih 🙏";
+
+    window.open(`https://wa.me/${phone}?text=${msg}`, "_blank");
+}
+
+function changeBackground(url) {
+    if (url.length > 5) {
+        document.body.style.backgroundImage = `url('${url}')`;
+    }
+}
+
+</script>
+
+
+</body>
+</html>
